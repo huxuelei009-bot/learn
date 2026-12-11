@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#1FA8A0" />
+  <title>Hello English · 三年级上册</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="screen screen-home" id="screen-home" data-screen="home">
+      <div class="home-sky" aria-hidden="true"></div>
+      <header class="home-brand">
+        <p class="brand-mark">Hello English</p>
+        <h1>人教 PEP · 三年级上册</h1>
+        <p class="home-sub">全册 6 个单元 · 听一听、认一认、闯关练</p>
+      </header>
+      <div class="home-hero" aria-hidden="true">
+        <div class="desk">
+          <span class="float-item item-ruler">📏</span>
+          <span class="float-item item-pencil">🎨</span>
+          <span class="float-item item-bag">🐼</span>
+          <span class="float-item item-book">🎂</span>
+        </div>
+      </div>
+      <div class="home-actions">
+        <button type="button" class="btn btn-primary" id="btn-start">开始学习</button>
+        <button type="button" class="btn btn-secondary" id="btn-review">周末复习包</button>
+      </div>
+      <label class="parent-toggle">
+        <input type="checkbox" id="parent-mode" checked />
+        <span>家长陪玩提示</span>
+      </label>
+      <p class="device-hint">手机 · iPad · 电脑都能玩 · 进度保存在本机</p>
+    </section>
+
+    <section class="screen screen-units hidden" id="screen-units" data-screen="units">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="btn-units-home" aria-label="回首页">←</button>
+        <div class="topbar-title">
+          <p class="eyebrow">人教 PEP · 三年级上册</p>
+          <h2>选择单元</h2>
+        </div>
+      </header>
+      <p class="map-tip parent-only">按课本顺序闯关。通关上一单元 Boss 后解锁下一单元。</p>
+      <ol class="level-map unit-map" id="unit-map"></ol>
+      <div class="map-footer">
+        <button type="button" class="btn btn-secondary" id="btn-units-review">周末复习包</button>
+      </div>
+    </section>
+
+    <section class="screen screen-map hidden" id="screen-map" data-screen="map">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="btn-map-back" aria-label="回单元列表">←</button>
+        <div class="topbar-title">
+          <p class="eyebrow" id="map-eyebrow">Unit</p>
+          <h2 id="map-title">关卡</h2>
+        </div>
+      </header>
+      <p class="map-tip parent-only" id="map-tip">选一关开始。平日建议每天 1 关，周末可打复习包。</p>
+      <ol class="level-map" id="level-map"></ol>
+      <div class="map-footer">
+        <button type="button" class="btn btn-secondary" id="btn-map-review">周末复习包</button>
+      </div>
+    </section>
+
+    <section class="screen screen-play hidden" id="screen-play" data-screen="play">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="btn-play-back" aria-label="返回地图">←</button>
+        <div class="topbar-title">
+          <p class="eyebrow" id="play-eyebrow">关卡</p>
+          <h2 id="play-title">题目</h2>
+        </div>
+        <div class="progress-pill" id="play-progress">1/6</div>
+      </header>
+      <div class="play-body">
+        <p class="parent-hint parent-only" id="parent-hint"></p>
+        <button type="button" class="listen-btn" id="btn-listen" aria-label="再听一遍">
+          <span class="listen-icon">🔊</span>
+          <span class="listen-label">听一听</span>
+        </button>
+        <p class="prompt-text" id="prompt-text"></p>
+        <div class="choices" id="choices"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen screen-result hidden" id="screen-result" data-screen="result">
+      <div class="result-card">
+        <p class="result-badge" id="result-badge">太棒了</p>
+        <div class="stars" id="result-stars" aria-label="星星"></div>
+        <h2 id="result-title">本关完成</h2>
+        <p class="result-summary" id="result-summary"></p>
+        <p class="result-parent parent-only" id="result-parent"></p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" id="btn-retry">再玩一次</button>
+          <button type="button" class="btn btn-primary" id="btn-next">下一关</button>
+        </div>
+        <button type="button" class="text-link" id="btn-result-map">回单元地图</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
