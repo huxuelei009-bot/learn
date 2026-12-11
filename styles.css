@@ -374,6 +374,11 @@ input {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 4vw, 1.8rem);
   font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .choices {
@@ -410,6 +415,65 @@ input {
 .choice .label {
   font-size: 1.05rem;
   text-align: center;
+}
+
+.prompt-ask {
+  font-family: var(--font-display);
+}
+
+.pic {
+  display: inline-block;
+  width: 52px;
+  height: 40px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.choice .pic {
+  width: 58px;
+  height: 44px;
+}
+
+/* 橡皮：粉红橡皮头，避免再用海绵 emoji */
+.pic-eraser {
+  width: 56px;
+  height: 28px;
+  border-radius: 6px 10px 10px 6px;
+  background: linear-gradient(180deg, #ffb4c8, #f07890);
+  box-shadow: inset -10px 0 0 #f5f0e8, 0 3px 0 rgba(0, 0, 0, 0.08);
+  transform: rotate(-12deg);
+}
+
+/* 铅笔盒：扁盒 + 铅笔，避免再用工具箱 emoji */
+.pic-pencil-box {
+  width: 64px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #5ec4c0, #2f8f8a);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.12);
+}
+
+.pic-pencil-box::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -10px;
+  width: 8px;
+  height: 34px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffd56a, #f0b429);
+  transform: rotate(28deg);
+  box-shadow: 14px 4px 0 #ff8b6a, 26px 8px 0 #7ec8ff;
+}
+
+/* 白色色块：白底描边，避免浅色背景上看不清 */
+.pic-swatch-white {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #1c2b33;
+  box-shadow: inset 0 0 0 2px #f3f3f3;
 }
 
 .choice.correct {

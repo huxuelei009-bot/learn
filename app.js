@@ -1,22 +1,29 @@
 (() => {
   const STORAGE_KEY = "hello-english-g3a-full";
 
-  const W = (id, en, zh, emoji, speak = en) => ({ id, en, zh, emoji, speak });
+  const W = (id, en, zh, emoji, speak = en, icon = "") => ({
+    id,
+    en,
+    zh,
+    emoji,
+    speak,
+    icon,
+  });
 
   const BANK = {
-    // Unit 1
+    // Unit 1 — 易错：eraser 不能用海绵，pencil box 不能用工具箱
     ruler: W("ruler", "ruler", "尺子", "📏"),
     pencil: W("pencil", "pencil", "铅笔", "✏️"),
-    eraser: W("eraser", "eraser", "橡皮", "🧽"),
+    eraser: W("eraser", "eraser", "橡皮", "", "eraser", "eraser"),
     crayon: W("crayon", "crayon", "蜡笔", "🖍️"),
     bag: W("bag", "bag", "书包", "🎒"),
     pen: W("pen", "pen", "钢笔", "🖊️"),
-    "pencil box": W("pencil box", "pencil box", "铅笔盒", "🧰"),
+    "pencil box": W("pencil box", "pencil box", "铅笔盒", "", "pencil box", "pencil-box"),
     book: W("book", "book", "书", "📘"),
     hello: W("hello", "Hello!", "你好", "👋", "Hello!"),
     hi: W("hi", "Hi!", "嗨", "🙋", "Hi!"),
-    goodbye: W("goodbye", "Goodbye!", "再见", "🚪", "Goodbye!"),
-    bye: W("bye", "Bye!", "拜拜", "✋", "Bye!"),
+    goodbye: W("goodbye", "Goodbye!", "再见", "🚶", "Goodbye!"),
+    bye: W("bye", "Bye!", "拜拜", "✌️", "Bye!"),
 
     // Unit 2 colours
     red: W("red", "red", "红色", "🔴"),
@@ -25,18 +32,18 @@
     blue: W("blue", "blue", "蓝色", "🔵"),
     black: W("black", "black", "黑色", "⚫"),
     brown: W("brown", "brown", "棕色", "🟤"),
-    white: W("white", "white", "白色", "⚪"),
+    white: W("white", "white", "白色", "", "white", "swatch-white"),
     orange: W("orange", "orange", "橙色", "🟠"),
 
-    // Unit 3 body
+    // Unit 3 body — hand 不用和 bye 撞车的 ✋；head 不用“说话头”
     face: W("face", "face", "脸", "🙂"),
     ear: W("ear", "ear", "耳朵", "👂"),
     eye: W("eye", "eye", "眼睛", "👁️"),
     nose: W("nose", "nose", "鼻子", "👃"),
     mouth: W("mouth", "mouth", "嘴", "👄"),
     arm: W("arm", "arm", "胳膊", "💪"),
-    hand: W("hand", "hand", "手", "✋"),
-    head: W("head", "head", "头", "🗣️"),
+    hand: W("hand", "hand", "手", "🖐️"),
+    head: W("head", "head", "头", "👤"),
     body: W("body", "body", "身体", "🧍"),
     leg: W("leg", "leg", "腿", "🦵"),
     foot: W("foot", "foot", "脚", "🦶"),
@@ -118,8 +125,22 @@
     return shuffle(pool.filter((x) => x.id !== correctId)).slice(0, count);
   }
 
+  function visualHTML(item) {
+    if (!item) return "";
+    if (item.icon) {
+      return `<span class="pic pic-${item.icon}" aria-hidden="true"></span>`;
+    }
+    return `<span class="emoji">${item.emoji || ""}</span>`;
+  }
+
   function choiceCard(option, { textOnly = false } = {}) {
-    return { id: option.id, emoji: option.emoji, label: option.en, textOnly };
+    return {
+      id: option.id,
+      emoji: option.emoji,
+      icon: option.icon || "",
+      label: option.en,
+      textOnly,
+    };
   }
 
   function makeQuestion({
@@ -127,6 +148,7 @@
     speakText,
     answerSpeak,
     prompt = "",
+    promptHTML = "",
     hint,
     answerId,
     choices,
@@ -138,6 +160,7 @@
       speakText,
       answerSpeak,
       prompt,
+      promptHTML,
       hint,
       answerId,
       choices: shuffle(choices.map((c) => choiceCard(c, { textOnly }))),
@@ -170,7 +193,8 @@
           type: "look-word",
           speakText: "What is this?",
           answerSpeak: item.speak,
-          prompt: `${item.emoji} 这是什么？`,
+          prompt: "",
+          promptHTML: `${visualHTML(item)}<span class="prompt-ask">这是什么？</span>`,
           hint: "看图，选出正确的英文。",
           answerId: item.id,
           choices: [item, ...pickDistractors(distractorPool, item.id, Math.min(3, distractorPool.length - 1))],
@@ -280,10 +304,11 @@
           type: "look-word",
           speakText: "What colour is it?",
           answerSpeak: item.speak,
-          prompt: `${item.emoji} What colour is it?`,
+          prompt: "",
+          promptHTML: `${visualHTML(item)}<span class="prompt-ask">What colour is it?</span>`,
           hint: "看颜色，选出正确回答。",
           answerId: "right",
-          choices: choices.map((c) => ({ id: c.id, emoji: "", label: c.en, textOnly: true })),
+          choices: choices.map((c) => ({ id: c.id, emoji: "", icon: "", label: c.en, textOnly: true })),
           textOnly: true,
           trackKey: `colour:${item.id}`,
         };
@@ -311,7 +336,7 @@
       { id: "fine", en: "I'm fine, thank you.", emoji: "😊" },
       { id: "well", en: "Very well, thanks.", emoji: "😄" },
       { id: "hello", en: "Hello!", emoji: "👋" },
-      { id: "bye", en: "Goodbye!", emoji: "🚪" },
+      { id: "bye", en: "Goodbye!", emoji: "🚶" },
     ];
     return [0, 1].map((i) => ({
       type: "text",
@@ -803,7 +828,11 @@
     }
     state.locked = false;
     els.playProgress.textContent = `${state.index + 1}/${state.queue.length}`;
-    els.promptText.textContent = q.prompt || "";
+    if (q.promptHTML) {
+      els.promptText.innerHTML = q.promptHTML;
+    } else {
+      els.promptText.textContent = q.prompt || "";
+    }
     els.feedback.textContent = "";
     els.feedback.className = "feedback";
     els.choices.innerHTML = "";
@@ -812,10 +841,13 @@
       btn.type = "button";
       btn.className = `choice${q.textOnly || choice.textOnly ? " text-only" : ""}`;
       btn.dataset.id = choice.id;
+      const pic = choice.icon
+        ? `<span class="pic pic-${choice.icon}" aria-hidden="true"></span>`
+        : `<span class="emoji">${choice.emoji || ""}</span>`;
       btn.innerHTML =
         q.textOnly || choice.textOnly
           ? `<span class="label">${choice.label}</span>`
-          : `<span class="emoji">${choice.emoji || ""}</span><span class="label">${choice.label}</span>`;
+          : `${pic}<span class="label">${choice.label}</span>`;
       btn.addEventListener("click", () => onChoose(choice.id, btn));
       els.choices.appendChild(btn);
     });
